@@ -84,3 +84,22 @@ document.querySelector('[data-copy-email]')?.addEventListener('click',async even
     window.setTimeout(()=>toast?.classList.remove('show'),2800);
   }
 });
+
+
+// Contact form: prepare a mailto draft; the portfolio does not claim to send or store submissions.
+document.getElementById('contact-form')?.addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  if(!form.reportValidity()) return;
+  const data=new FormData(form);
+  const subject=String(data.get('subject')||'Portfolio enquiry').trim();
+  const body=[
+    'Hello Arunkumar,','',
+    String(data.get('message')||'').trim(),'',
+    'Name: '+String(data.get('name')||'').trim(),
+    'Reply email: '+String(data.get('email')||'').trim()
+  ].join('\n');
+  const feedback=form.querySelector('.form-feedback');
+  if(feedback) feedback.textContent='Opening your email application with the enquiry details…';
+  window.location.href='mailto:arunthatchina05@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
