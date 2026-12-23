@@ -31,3 +31,7 @@
 .certificate-view{display:inline-flex;align-items:center;gap:22px;margin-top:18px;padding:12px 0;border-bottom:1px solid var(--accent);color:var(--accent);font-weight:700;font-size:13px}
 .certificate-view:hover{opacity:.8}
 .certificate-view span{font-size:16px}
+
+/* Keep the certificate action on its own line below the course details */
+.cert-box-below .certificate-action{display:block;width:100%;margin-top:22px}
+.cert-box-below .certificate-view{display:inline-flex;align-items:center;justify-content:flex-start;gap:22px;margin:0;padding:12px 0;border-bottom:1px solid var(--accent);color:var(--accent);font-weight:700;font-size:13px}
